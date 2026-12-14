@@ -16,7 +16,7 @@ composer require super-kernel/framework
 
 ## 提供的能力
 
-- 作为 Symfony Console 应用的 `ApplicationInterface`，由容器创建、由入口脚本运行。
+- 作为 Symfony Console 应用的 `ApplicationInterface`，由容器创建、由 SKERNEL 写入的入口运行。
 - 取自根 `composer.json` 的应用名称和版本。
 - 命令的失败交给共享的异常分发器，而无效的控制台输入由 Symfony 自己渲染。
 - 一个处理未被捕获的异常的处理器，在应用启动时注册。
@@ -33,27 +33,10 @@ composer require super-kernel/framework
 
 ## 快速开始
 
-入口脚本从容器中解析应用并运行它；`super-kernel/skeleton` 自带的入口脚本是 `bin/bootstrap.php`。将它保存为 `bin/bootstrap.php`：
-
-```php
-#!/usr/bin/env php
-<?php
-
-declare(strict_types=1);
-
-use SuperKernel\Context\ApplicationContext;
-use SuperKernel\Contract\ApplicationInterface;
-
-require dirname(__DIR__) . '/vendor/autoload.php';
-
-exit(ApplicationContext::getContainer()->get(ApplicationInterface::class)->run());
-```
-
-在根 `composer.json` 中写入 `"name": "acme/billing"` 和 `"version": "1.2.3"`，然后构建项目并查询版本：
+项目的入口由 SKERNEL 自行写入：它从容器中解析应用并运行，因此项目不需要入口脚本。在根 `composer.json` 中写入 `"name": "acme/billing"` 和 `"version": "1.2.3"`，然后构建项目并查询版本：
 
 ```bash
-skernel build
-php bin/bootstrap.php --version
+skernel run -- --version
 ```
 
 它会打印 `acme/billing 1.2.3`。
