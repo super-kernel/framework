@@ -16,7 +16,7 @@ The application is created by the container and receives services from other pac
 
 ## What it provides
 
-- `ApplicationInterface` as a Symfony Console application, which the container creates and an entry script runs.
+- `ApplicationInterface` as a Symfony Console application, which the container creates and the entry that SKERNEL writes runs.
 - The application's name and version, taken from the root `composer.json`.
 - Command failures sent to the shared exception dispatcher, while Symfony renders invalid console input itself.
 - A handler for throwables that nothing catches, registered when the application starts.
@@ -33,27 +33,10 @@ It does not:
 
 ## Quick start
 
-An entry script resolves the application from the container and runs it; `super-kernel/skeleton` ships one as `bin/bootstrap.php`. Save it as `bin/bootstrap.php`:
-
-```php
-#!/usr/bin/env php
-<?php
-
-declare(strict_types=1);
-
-use SuperKernel\Context\ApplicationContext;
-use SuperKernel\Contract\ApplicationInterface;
-
-require dirname(__DIR__) . '/vendor/autoload.php';
-
-exit(ApplicationContext::getContainer()->get(ApplicationInterface::class)->run());
-```
-
-With `"name": "acme/billing"` and `"version": "1.2.3"` in the root `composer.json`, build the project and ask for the version:
+SKERNEL writes the entry of a project itself: it resolves the application from the container and runs it, so a project needs no entry script. With `"name": "acme/billing"` and `"version": "1.2.3"` in the root `composer.json`, build the project and ask for the version:
 
 ```bash
-skernel build
-php bin/bootstrap.php --version
+skernel run -- --version
 ```
 
 It prints `acme/billing 1.2.3`.
