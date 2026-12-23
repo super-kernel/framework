@@ -57,6 +57,7 @@ skernel run -- --version
 ## 需要了解的行为
 
 - 与 Symfony Console 一样，`run()` 以命令的状态结束进程；在 `Application` 上调用 `setAutoExit(false)` 可以让它改为返回。
+- 被 SIGINT 或 SIGTERM 停止的命令以 128 加信号编号的状态结束进程，即 `130` 或 `143`。命令可以通过 Symfony 的 `SignalableCommandInterface` 自行决定，`Symfony\Component\Console\Event\ConsoleSignalEvent` 的监听器可以通过 `setExitCode()` 或 `abortExit()` 决定。
 - 命令抛出的异常交给 `SuperKernel\Contract\ExceptionDispatcherInterface`，运行以非零状态结束。Symfony Console 异常（例如未知命令、缺少参数或未知选项）由 Symfony 渲染，永远不会到达异常处理器。
 - 应用创建之后，未被捕获的异常以同样的方式分发，进程以状态 `1` 退出。容器就绪之前的失败不会被任何处理器处理。
 - 容器只创建一次应用，并同步发布 `BeforeApplicationStart`；监听器抛出的异常会向外传播，应用不会被返回。
