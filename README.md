@@ -57,6 +57,7 @@ It prints `acme/billing 1.2.3`.
 ## Behavior to know
 
 - `run()` ends the process with the command's status, as Symfony Console does; call `setAutoExit(false)` on `Application` to have it return instead.
+- A command that SIGINT or SIGTERM stops ends the process with status 128 plus the signal number, `130` or `143`. A command decides otherwise through Symfony's `SignalableCommandInterface`, and a listener of `Symfony\Component\Console\Event\ConsoleSignalEvent` through `setExitCode()` or `abortExit()`.
 - A throwable from a command goes to `SuperKernel\Contract\ExceptionDispatcherInterface`, and the run ends with a non-zero status. Symfony Console exceptions, such as an unknown command, a missing argument, or an unknown option, are rendered by Symfony and never reach exception handlers.
 - Once the application is created, a throwable that nothing catches is dispatched the same way and the process exits with status `1`. Nothing handles a failure before the container is ready.
 - The container creates the application once and publishes `BeforeApplicationStart` synchronously; an exception from a listener propagates, and the application is not returned.

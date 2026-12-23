@@ -9,10 +9,12 @@
         "super-kernel/attribute": "self.version",
         "super-kernel/contract": "self.version",
         "super-kernel/event": "self.version",
-        "symfony/console": "^8.1.9",
+        "symfony/console": "^8.2.2",
         "symfony/event-dispatcher-contracts": "^3.7.1"
     },
     "require-dev": {
+        "ext-pcntl": "*",
+        "ext-posix": "*",
         "friendsofphp/php-cs-fixer": "^3.95.27",
         "phpunit/phpunit": "^13.4.5"
     },
