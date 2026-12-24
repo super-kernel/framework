@@ -66,7 +66,7 @@ It prints `acme/billing 1.2.3`.
 
 ## Documentation
 
-The developer documentation describes running and embedding the application, its identity, failure handling, and Symfony Console events, with complete examples: [SuperKernel Framework](https://github.com/super-kernel/.github/blob/main/docs/components/framework.md).
+The developer documentation describes running and embedding the application, its identity, failure handling, and Symfony Console events, with complete examples: [SuperKernel Framework](https://github.com/super-kernel/.github/blob/main/docs/en/components/framework.md).
 
 ## License
 

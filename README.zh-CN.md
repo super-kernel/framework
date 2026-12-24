@@ -66,7 +66,7 @@ skernel run -- --version
 
 ## 文档
 
-开发者文档介绍了如何运行和嵌入应用、应用的身份、失败处理以及 Symfony Console 事件，并附有完整示例：[SuperKernel Framework](https://github.com/super-kernel/.github/blob/main/docs/components/framework.zh-CN.md)。
+开发者文档介绍了如何运行和嵌入应用、应用的身份、失败处理以及 Symfony Console 事件，并附有完整示例：[SuperKernel Framework](https://github.com/super-kernel/.github/blob/main/docs/zh-CN/components/framework.md)。
 
 ## 许可证
 
