@@ -10,6 +10,8 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
  * Adapts Symfony's dispatcher contract to the application's PSR-14 dispatcher.
+ *
+ * @internal the container binds it to Symfony's EventDispatcherInterface; inject that interface instead
  */
 #[Provider(EventDispatcherInterface::class)]
 final readonly class SymfonyEventDispatcher implements EventDispatcherInterface

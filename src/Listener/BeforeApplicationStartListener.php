@@ -11,6 +11,7 @@ use SuperKernel\Framework\ExceptionHandler\ProcessExceptionHandler;
 
 use const PHP_INT_MAX;
 
+/** @internal Registers ProcessExceptionHandler when the application starts; discovered through #[Listener]. */
 #[Listener(PHP_INT_MAX)]
 final readonly class BeforeApplicationStartListener implements ListenerInterface
 {

@@ -13,6 +13,9 @@ use SuperKernel\Framework\Application;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Throwable;
 
+/**
+ * Creates the application named after the root package and publishes BeforeApplicationStart before returning it.
+ */
 #[FactoryProvider(ApplicationInterface::class)]
 final readonly class ApplicationProvider
 {
