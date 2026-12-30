@@ -11,6 +11,9 @@ use Symfony\Component\Console\Exception\ExceptionInterface as ConsoleExceptionIn
 use Symfony\Component\Console\Output\OutputInterface;
 use Throwable;
 
+/**
+ * The Symfony Console application of SuperKernel, which sends command failures to the shared exception dispatcher.
+ */
 final class Application extends SymfonyApplication implements ApplicationInterface
 {
     public function __construct(private readonly ExceptionDispatcherInterface $exceptionDispatcher)
